@@ -77,7 +77,7 @@ const books = ref<Book[]>([
 const showIf = ref(true)
 const showShow = ref(true)
 const toggleIf = () => (showIf.value = !showIf.value)
-the const toggleShow = () => (showShow.value = !showShow.value)
+const toggleShow = () => (showShow.value = !showShow.value)
 </script>
 
 <style scoped>
