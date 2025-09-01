@@ -1,104 +1,83 @@
 <template>
-  <main class="container">
-    <h1>Week 2 · One-way Data Binding</h1>
+  <div class="container mt-5">
+    <h1 class="mb-4">User Information Form</h1>
 
-    <!-- 1) 文本插值与 v-bind（:） -->
-    <section class="card">
-      <h2>1) Interpolation & v-bind</h2>
-      <p>Welcome, {{ userName }}!</p>
-      <img :src="logoUrl" :alt="logoAlt" :width="logoSize" />
-      <p :title="hoverTip">Hover me to see title attribute (v-bind)</p>
-    </section>
+    <!-- Responsive Bootstrap Form -->
+    <form @submit.prevent="handleSubmit" class="border p-4 rounded bg-light text-dark">
+      <div class="row mb-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Username</label>
+          <input v-model="form.username" type="text" class="form-control" required />
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Password</label>
+          <input v-model="form.password" type="password" class="form-control" required />
+        </div>
+      </div>
 
-    <!-- 2) v-for 列表渲染 -->
-    <section class="card">
-      <h2>2) v-for</h2>
-      <ul>
-        <li v-for="(book, idx) in books" :key="book.isbn">
-          <strong>{{ idx + 1 }}.</strong>
-          {{ book.title }} — {{ book.author }} (ISBN: {{ book.isbn }})
-        </li>
+      <div class="row mb-3">
+        <div class="col-12 col-md-6">
+          <div class="form-check">
+            <input v-model="form.resident" type="checkbox" class="form-check-input" id="residentCheck" />
+            <label class="form-check-label" for="residentCheck">Australian Resident?</label>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Gender</label>
+          <select v-model="form.gender" class="form-select">
+            <option disabled value="">Select...</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Reason for joining</label>
+        <textarea v-model="form.reason" class="form-control"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary me-2">Submit</button>
+      <button type="button" class="btn btn-secondary" @click="resetForm">Clear</button>
+    </form>
+
+    <!-- Display submitted info -->
+    <div v-if="submitted" class="mt-4">
+      <h3>Submitted Info</h3>
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Username:</strong> {{ form.username }}</li>
+        <li class="list-group-item"><strong>Password:</strong> {{ form.password }}</li>
+        <li class="list-group-item"><strong>Resident:</strong> {{ form.resident ? 'Yes' : 'No' }}</li>
+        <li class="list-group-item"><strong>Gender:</strong> {{ form.gender }}</li>
+        <li class="list-group-item"><strong>Reason:</strong> {{ form.reason }}</li>
       </ul>
-
-      <table>
-        <thead>
-          <tr>
-            <th>#</th><th>Title</th><th>Author</th><th>Category</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(book, i) in books" :key="book.isbn + '-row'">
-            <td>{{ i + 1 }}</td>
-            <td>{{ book.title }}</td>
-            <td>{{ book.author }}</td>
-            <td>
-              <span v-if="book.category === 'CS'">Computer Science</span>
-              <span v-else-if="book.category === 'BIO'">Biology</span>
-              <span v-else>General</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 3) v-if vs v-show -->
-    <section class="card">
-      <h2>3) v-if vs v-show</h2>
-      <button @click="toggleIf">Toggle (v-if)</button>
-      <button @click="toggleShow">Toggle (v-show)</button>
-
-      <p v-if="showIf">This paragraph is controlled by <code>v-if</code>.</p>
-      <p v-show="showShow">This paragraph is controlled by <code>v-show</code>.</p>
-
-      <small>
-        Tip: <code>v-if</code> 真正添加/移除 DOM；<code>v-show</code> 只是切换 CSS <code>display</code>。
-      </small>
-    </section>
-  </main>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
-const userName = ref('Xi He')
-const logoUrl = ref('https://vitejs.dev/logo.svg')
-const logoAlt = ref('Vite Logo')
-const logoSize = ref(64)
-const hoverTip = ref('This is a title bound by v-bind')
+const form = reactive({
+  username: '',
+  password: '',
+  resident: false,
+  gender: '',
+  reason: '',
+})
 
-type Book = { title: string; author: string; isbn: string; category?: 'CS' | 'BIO' | 'GEN' }
-const books = ref<Book[]>([
-  { title: 'Vue 3 Essentials', author: 'Evan You', isbn: '0001', category: 'CS' },
-  { title: 'Data Binding Deep Dive', author: 'Ada', isbn: '0002', category: 'CS' },
-  { title: 'Life Science 101', author: 'Mendel', isbn: '0003', category: 'BIO' },
-  { title: 'Design Basics', author: 'Don Norman', isbn: '0004', category: 'GEN' },
-])
+const submitted = ref(false)
 
-const showIf = ref(true)
-const showShow = ref(true)
-const toggleIf = () => (showIf.value = !showIf.value)
-const toggleShow = () => (showShow.value = !showShow.value)
+function handleSubmit() {
+  submitted.value = true
+}
+
+function resetForm() {
+  form.username = ''
+  form.password = ''
+  form.resident = false
+  form.gender = ''
+  form.reason = ''
+  submitted.value = false
+}
 </script>
-
-<style scoped>
-.container {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 0 16px;
-  color: #eaeaea;
-  background: #121212;
-  min-height: 100vh;
-}
-h1, h2 { margin: 16px 0; }
-.card {
-  border: 1px solid #2a2a2a;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 20px;
-  background: #181818;
-}
-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-th, td { border: 1px solid #2a2a2a; padding: 8px 10px; text-align: left; }
-button { margin-right: 8px; padding: 6px 12px; border-radius: 8px; background: #2a2a2a; border: 1px solid #3a3a3a; cursor: pointer; }
-button:hover { background: #333; }
-</style>
