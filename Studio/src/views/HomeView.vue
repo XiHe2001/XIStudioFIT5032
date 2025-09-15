@@ -48,7 +48,7 @@
           <div v-if="reasonFriend" class="text-success">Great to have a friend</div>
         </div>
   
-        <!-- Week 5: v-model 双向绑定演示 -->
+        <!-- Week 5: v-model -->
         <div class="mb-3">
           <label for="suburb" class="form-label">Suburb</label>
           <input id="suburb" type="text" class="form-control" v-model="form.suburb" />
