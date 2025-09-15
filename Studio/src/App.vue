@@ -9,7 +9,10 @@
     <main class="main-box p-4">
       <div v-if="message" class="alert alert-info">{{ message }}</div>
 
-      <router-view :isAuthenticated="isAuthenticated" @login-success="handleLoginSuccess" />
+      <RouterView
+        :isAuthenticated="isAuthenticated"
+        @login-success="handleLoginSuccess"
+      />
     </main>
   </div>
 </template>
@@ -21,12 +24,14 @@ import BHeader from "./components/BHeader.vue"
 const isAuthenticated = ref(false)
 const message = ref("")
 
+// Login Successful
 function handleLoginSuccess() {
   isAuthenticated.value = true
   message.value = "✅ Login successful! Welcome!"
   setTimeout(() => (message.value = ""), 2000)
 }
 
+// Logout
 function handleLogout() {
   isAuthenticated.value = false
   message.value = "👋 You have logged out."
@@ -42,5 +47,14 @@ function handleLogout() {
 .main-box {
   max-width: 900px;
   margin: auto;
+}
+.alert {
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 6px;
+  background: #e7f3fe;
+  border: 1px solid #b3d7ff;
+  color: #084298;
+  font-size: 14px;
 }
 </style>
