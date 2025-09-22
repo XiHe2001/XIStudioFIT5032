@@ -20,7 +20,8 @@
   import { ref } from "vue"
   import { createUserWithEmailAndPassword } from "firebase/auth"
   import { useRouter } from "vue-router"
-  import { auth } from "../firebase.js"  
+  import db from '@/firebase/init'  
+  import { auth } from '@/firebase/init' 
   
   const email = ref("")
   const password = ref("")

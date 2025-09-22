@@ -1,60 +1,25 @@
 <template>
-  <div class="main-container">
-    <!-- Header -->
-    <header>
-      <BHeader :isAuthenticated="isAuthenticated" @logout="handleLogout" />
-    </header>
+  <div class="app">
+    <nav class="nav">
+      <RouterLink to="/">Home</RouterLink>
+      <RouterLink to="/addbook">Add Book</RouterLink>
+      <RouterLink to="/library">Library Form</RouterLink>
+    </nav>
 
-    <!-- Main -->
-    <main class="main-box p-4">
-      <div v-if="message" class="alert alert-info">{{ message }}</div>
-
-      <RouterView
-        :isAuthenticated="isAuthenticated"
-        @login-success="handleLoginSuccess"
-      />
+    <main class="page">
+      <RouterView />
     </main>
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref } from "vue"
-import BHeader from "./components/BHeader.vue"
-
-const isAuthenticated = ref(false)
-const message = ref("")
-
-// Login Successful
-function handleLoginSuccess() {
-  isAuthenticated.value = true
-  message.value = "✅ Login successful! Welcome!"
-  setTimeout(() => (message.value = ""), 2000)
-}
-
-// Logout
-function handleLogout() {
-  isAuthenticated.value = false
-  message.value = "👋 You have logged out."
-  setTimeout(() => (message.value = ""), 2000)
-}
-</script>
+<script setup></script>
 
 <style>
-.main-container {
-  min-height: 100vh;
-  background: #f8f9fa;
-}
-.main-box {
-  max-width: 900px;
-  margin: auto;
-}
-.alert {
-  margin: 12px 0;
-  padding: 10px;
-  border-radius: 6px;
-  background: #e7f3fe;
-  border: 1px solid #b3d7ff;
-  color: #084298;
-  font-size: 14px;
-}
+* { box-sizing: border-box; }
+html, body, #app, .app { height: 100%; margin: 0; }
+.app { background: #f6eef1; }
+.nav { display: flex; gap: 12px; padding: 12px 16px; background: #fff; border-bottom: 1px solid #eee; }
+.nav a { text-decoration: none; color: #2563eb; }
+.nav a.router-link-active { font-weight: 700; }
+.page { max-width: 900px; margin: 24px auto; padding: 0 16px; }
 </style>

@@ -3,6 +3,8 @@
     <RouterLink to="/">Home</RouterLink>
     <RouterLink to="/FireRegister">Register</RouterLink>
     <RouterLink to="/FireLogin">Login</RouterLink>
+    <router-link to="/addbook" class="nav-link">AddBook</router-link>
+    <router-link to="/GetBookCount" class="nav-link">Get Book Count</router-link>
     <button v-if="isAuthenticated" @click="$emit('logout')">Logout</button>
   </nav>
 </template>
