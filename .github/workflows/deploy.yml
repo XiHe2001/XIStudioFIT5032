@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write    # 允许这个 workflow 往 gh-pages 分支写东西
+      contents: write  
 
     steps:
       - name: Checkout
@@ -30,7 +30,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4.1.4
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          branch: gh-pages
-          folder: Studio/dist
+          branch: gh-pages       
+          folder: Studio/dist    
