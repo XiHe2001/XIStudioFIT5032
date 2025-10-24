@@ -1,34 +1,19 @@
 <template>
-  <section>
-    <h1>Create an Account</h1>
-    <p><input v-model="email" type="email" placeholder="Email" /></p>
-    <p><input v-model="password" type="password" placeholder="Password (>=6 chars)" /></p>
-    <p><button class="btn" @click="register">Register</button></p>
-    <p v-if="message">{{ message }}</p>
-  </section>
-</template>
-
-<script>
-import { createUserWithEmailAndPassword } from "firebase/auth"
-import { auth } from "@/firebase/init.js"
-
-export default {
-  name: "FirebaseRegisterView",
-  data() {
-    return { email: "", password: "", message: "" }
-  },
-  methods: {
-    async register() {
-      this.message = ""
-      try {
-        await createUserWithEmailAndPassword(auth, this.email, this.password)
-        this.message = "Account created 🎉"
-        this.$router.push("/FireLogin")
-      } catch (e) {
-        this.message = "Register failed ❌: " + e.message
-        console.error(e)
-      }
-    }
+    <section class="center">
+      <h1>Register</h1>
+      <p>This is FirebaseRegisterView placeholder.</p>
+    </section>
+  </template>
+  
+  <script>
+  export default {
+    name: "FirebaseRegisterView",
   }
-}
-</script>
+  </script>
+  
+  <style scoped>
+  .center {
+    padding: 2rem;
+    text-align: center;
+  }
+  </style>

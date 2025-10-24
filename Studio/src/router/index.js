@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import HomeView from '../views/HomeView.vue'
-import FirebaseSigninView from '../views/FirebaseSigninView.vue'
+import FirebaseSigninView from '../views/FirebaseSignView.vue'
 import FirebaseRegisterView from '../views/FirebaseRegisterView.vue'
 import LogoutView from '../views/LogoutView.vue'
 import WeatherView from '../views/WeatherView.vue'
